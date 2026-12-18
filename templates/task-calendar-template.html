@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Calendar Template - Community Garden</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; background: #fafafa; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { color: #2d5a27; margin-top: 0; text-align: center; }
+        .calendar-info { text-align: center; margin-bottom: 20px; color: #555; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; font-size: 14px; }
+        th { background: #f4f4f4; font-weight: bold; color: #333; }
+        tr:nth-child(even) { background: #fafafa; }
+        .weekend { background: #fffaf0; }
+        .print-btn { padding: 10px 20px; font-size: 16px; background: #2d5a27; color: white; border: none; border-radius: 4px; cursor: pointer; display: block; margin: 20px auto; }
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 10px; }
+            h1 { font-size: 24px; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="no-print" style="text-align:center;margin-bottom:20px;">
+            <button onclick="window.print()" class="print-btn">Print Task Calendar</button>
+        </div>
+        <h1>Monthly Task Calendar</h1>
+        <div class="calendar-info">
+            <strong>Maple Street Community Garden</strong> — Month: <span id="month"></span> <span id="year"></span><br>
+            Water rotation: Mon=W-1, Tue=W-2, Wed=W-3 • Compost: Every 2 weeks • Mulch: Monthly
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Task</th>
+                    <th>Responsible</th>
+                    <th>Done?</th>
+                </tr>
+            </thead>
+            <tbody id="calendarBody"></tbody>
+        </table>
+        <div style="text-align:center;color:#666;margin-top:20px;font-size:14px;">
+            Post this calendar at the garden entrance and in the shed.
+        </div>
+    </div>
+
+    <script>
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const now = new Date();
+        const month = now.getMonth();
+        const year = now.getFullYear();
+        document.getElementById('month').textContent = monthNames[month];
+        document.getElementById('year').textContent = year;
+
+        // CUSTOMIZE THESE TASKS FOR YOUR GARDEN
+        const tasks = [
+            { date: '1', task: 'Garden season opens', responsible: 'All members', dayType: '' },
+            { date: '3', task: 'Compost turn', responsible: 'Compost crew', dayType: 'weekend' },
+            { date: '10', task: 'Path mulching', responsible: 'Path crew', dayType: '' },
+            { date: '17', task: 'Tool sharpening', responsible: 'Tool lead', dayType: '' },
+            { date: '24', task: 'Compost turn', responsible: 'Compost crew', dayType: '' },
+            { date: '31', task: 'Monthly newsletter', responsible: 'Coordinator', dayType: '' },
+            { date: '1', task: 'Water rotation: W-1 plots', responsible: 'Assigned members', dayType: '' },
+            { date: '2', task: 'Water rotation: W-2 plots', responsible: 'Assigned members', dayType: 'weekend' },
+            { date: '3', task: 'Water rotation: W-3 plots', responsible: 'Assigned members', dayType: '' },
+            { date: '4', task: 'Rest day / check tools', responsible: 'All', dayType: '' },
+            { date: '5', task: 'Water rotation: W-1 plots', responsible: 'Assigned members', dayType: '' },
+        ];
+
+        const tbody = document.getElementById('calendarBody');
+        tasks.forEach(t => {
+            const tr = document.createElement('tr');
+            tr.className = t.dayType;
+            tr.innerHTML = '<td>' + t.date + '</td><td>' + t.task + '</td><td>' + t.responsible + '</td><td></td>';
+            tbody.appendChild(tr);
+        });
+    </script>
+</body>
+</html>

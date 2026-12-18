@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Packet - Community Garden</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; background: #fafafa; }
+        .packet { max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { color: #2d5a27; text-align: center; margin-top: 0; }
+        h2 { color: #3d7a33; border-bottom: 2px solid #d4edda; padding-bottom: 5px; }
+        .plot-highlight { background: #d4edda; border: 2px solid #28a745; padding: 15px; border-radius: 6px; text-align: center; margin: 20px 0; }
+        .water-highlight { background: #cce5ff; border: 2px solid #007bff; padding: 15px; border-radius: 6px; text-align: center; margin: 20px 0; }
+        .contact-card { background: #f8f9fa; border: 1px solid #dee2e6; padding: 15px; border-radius: 6px; margin: 20px 0; }
+        .qr-area { width: 120px; height: 120px; background: #eee; border: 2px dashed #999; display: flex; align-items: center; justify-content: center; margin: 20px auto; font-size: 12px; color: #666; }
+        .print-btn { padding: 10px 20px; font-size: 16px; background: #2d5a27; color: white; border: none; border-radius: 4px; cursor: pointer; display: block; margin: 20px auto; }
+        .page-break { page-break-after: always; }
+        @media print {
+            body { background: white; padding: 0; }
+            .packet { box-shadow: none; padding: 20px; }
+            h1 { font-size: 28px; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="packet">
+        <div class="no-print" style="text-align:center;margin-bottom:20px;">
+            <button onclick="window.print()" class="print-btn">Print Welcome Packet</button>
+        </div>
+
+        <!-- Page 1: Welcome Letter -->
+        <h1>Welcome to Maple Street Community Garden!</h1>
+        <p>Dear <strong id="memberName">[Member Name]</strong>,</p>
+        <p>We are so glad you joined our garden community! This packet has everything you need to get started.</p>
+
+        <div class="plot-highlight">
+            <h3>Your Plot</h3>
+            <p style="font-size:24px;margin:10px 0;font-weight:bold;" id="plotId">[Plot ID]</p>
+            <p>Size: <span id="plotSize">100</span> sq ft • <span id="sunExposure">Full sun</span></p>
+        </div>
+
+        <div class="water-highlight">
+            <h3>Your Watering Days</h3>
+            <p style="font-size:18px;margin:10px 0;" id="waterDays">[Days]</p>
+            <p>Water anytime on these days. Skip if it rains 1+ inch.</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Your Coordinator</h3>
+            <p id="coordinatorName">[Coordinator Name]</p>
+            <p>📞 <span id="coordinatorPhone">[Phone]</span> • ✉️ <span id="coordinatorEmail">[Email]</span></p>
+            <p>Group chat: <span id="chatLink">[Link or QR code]</span></p>
+        </div>
+
+        <p><strong>First step:</strong> Attend garden orientation on <strong id="orientationDate">[Date]</strong> at <strong id="orientationTime">[Time]</strong>.</p>
+
+        <div class="page-break"></div>
+
+        <!-- Page 2: Quick Rules -->
+        <h2>Garden Rules at a Glance</h2>
+        <ul style="line-height:2;">
+            <li>Water only on your assigned days</li>
+            <li>Return tools to the shed by end of day</li>
+            <li>Keep paths clear — no personal items in walkways</li>
+            <li>No synthetic pesticides or herbicides</li>
+            <li>Dogs on leash only; clean up after them</li>
+            <li>Harvest only from your own plot</li>
+            <li>Report problems (leaks, broken tools) within 24 hours</li>
+        </ul>
+        <p>Full bylaws: <span id="bylawsLink">[Link]</span></p>
+
+        <div class="page-break"></div>
+
+        <!-- Page 3: Water Schedule & Tool Library -->
+        <h2>Water Schedule</h2>
+        <table style="width:100%;border-collapse:collapse;margin:15px 0;">
+            <thead><tr style="background:#f4f4f4;"><th style="border:1px solid #ddd;padding:8px;">Day</th><th style="border:1px solid #ddd;padding:8px;">Water Source</th><th style="border:1px solid #ddd;padding:8px;">Plots</th></tr></thead>
+            <tbody>
+                <tr><td style="border:1px solid #ddd;padding:8px;">Monday</td><td style="border:1px solid #ddd;padding:8px;">W-1 (NW corner)</td><td style="border:1px solid #ddd;padding:8px;">A-1, A-2, B-1, B-2</td></tr>
+                <tr><td style="border:1px solid #ddd;padding:8px;">Tuesday</td><td style="border:1px solid #ddd;padding:8px;">W-2 (Center path)</td><td style="border:1px solid #ddd;padding:8px;">C-1, C-2, D-1, D-2</td></tr>
+                <tr><td style="border:1px solid #ddd;padding:8px;">Wednesday</td><td style="border:1px solid #ddd;padding:8px;">W-3 (SE shed)</td><td style="border:1px solid #ddd;padding:8px;">E-1, E-2, F-1, F-2</td></tr>
+                <tr><td style="border:1px solid #ddd;padding:8px;">Thursday</td><td style="border:1px solid #ddd;padding:8px;">Makeup / Rain day</td><td style="border:1px solid #ddd;padding:8px;">Any member</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Tool Library</h2>
+        <p>Tools are in the shed. Check out on the clipboard. Return same day.</p>
+        <ul style="line-height:2;">
+            <li>5 trowels • 3 pruners • 4 hose reels</li>
+            <li>2 wheelbarrows • 1 broadfork • 1 soil knife</li>
+        </ul>
+
+        <div class="page-break"></div>
+
+        <!-- Page 4: Harvest Log & QR Code -->
+        <h2>Harvest Log Template</h2>
+        <p>Record your harvest weekly. Helps us with grants and celebrations!</p>
+        <table style="width:100%;border-collapse:collapse;margin:15px 0;font-size:12px;">
+            <thead><tr style="background:#f4f4f4;"><th style="border:1px solid #ddd;padding:6px;">Date</th><th style="border:1px solid #ddd;padding:6px;">Crop</th><th style="border:1px solid #ddd;padding:6px;">Pounds</th><th style="border:1px solid #ddd;padding:6px;">Donated</th><th style="border:1px solid #ddd;padding:6px;">Initials</th></tr></thead>
+            <tbody>
+                <tr><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td></tr>
+                <tr><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td></tr>
+                <tr><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td><td style="border:1px solid #ddd;padding:6px;"></td></tr>
+            </tbody>
+        </table>
+
+        <h2>Join Our Group Chat</h2>
+        <div class="qr-area">QR CODE AREA</div>
+        <p style="text-align:center;">Or click: <span id="chatLink2">[Link]</span></p>
+
+        <p style="text-align:center;margin-top:40px;color:#666;">Welcome to the growing season!</p>
+    </div>
+
+    <script>
+        // CUSTOMIZE THESE VALUES FOR EACH MEMBER
+        const memberData = {
+            name: 'Maria Lopez',
+            plotId: 'A-1',
+            plotSize: '100',
+            sunExposure: 'Full sun',
+            waterDays: 'Monday & Thursday',
+            coordinatorName: 'Sarah Johnson',
+            coordinatorPhone: '555-0199',
+            coordinatorEmail: 'sarah@maplestreetgarden.org',
+            orientationDate: 'March 15, 2026',
+            orientationTime: '10:00 AM',
+            bylawsLink: 'https://maplestreetgarden.org/bylaws',
+            chatLink: 'https://chat.whatsapp.com/ABC123'
+        };
+
+        document.getElementById('memberName').textContent = memberData.name;
+        document.getElementById('plotId').textContent = memberData.plotId;
+        document.getElementById('plotSize').textContent = memberData.plotSize;
+        document.getElementById('sunExposure').textContent = memberData.sunExposure;
+        document.getElementById('waterDays').textContent = memberData.waterDays;
+        document.getElementById('coordinatorName').textContent = memberData.coordinatorName;
+        document.getElementById('coordinatorPhone').textContent = memberData.coordinatorPhone;
+        document.getElementById('coordinatorEmail').textContent = memberData.coordinatorEmail;
+        document.getElementById('chatLink').textContent = memberData.chatLink;
+        document.getElementById('chatLink2').textContent = memberData.chatLink;
+        document.getElementById('orientationDate').textContent = memberData.orientationDate;
+        document.getElementById('orientationTime').textContent = memberData.orientationTime;
+        document.getElementById('bylawsLink').textContent = memberData.bylawsLink;
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; background: #f7faf5; color: #222; line-height: 1.6; }
+header { background: #2d5a27; color: white; padding: 20px 0; text-align: center; }
+header h1 { margin: 0; font-size: 26px; }
+header nav { margin-top: 10px; }
+header nav a { color: #d4edda; text-decoration: none; font-size: 14px; }
+header nav a:hover { text-decoration: underline; }
+main { max-width: 800px; margin: 30px auto; padding: 0 20px; background: white; border-radius: 8px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+main h2 { color: #2d5a27; font-size: 22px; border-bottom: 2px solid #d4edda; padding-bottom: 8px; }
+main h3 { color: #3d7a33; font-size: 18px; margin-top: 1.5rem; }
+main h4 { color: #2d5a27; font-size: 16px; margin-top: 1rem; }
+main p { color: #444; }
+main ul, main ol { color: #444; }
+main ul li { margin-bottom: 6px; }
+pre { background: #f4f4f4; padding: 1rem; border-radius: 4px; overflow-x: auto; font-size: 13px; }
+code { background: #f0f7ea; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 13px; }
+.print-section { background: #fffaf0; border: 1px solid #ffe0b2; border-radius: 8px; padding: 20px; margin-top: 30px; }
+.print-links { display: flex; gap: 15px; flex-wrap: wrap; }
+.print-links a { background: #fdf3e3; color: #8b5a2b; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; border: 1px solid #ffe0b2; }
+.print-links a:hover { background: #ffe0b2; }
+@media print { body { background: white; } main { box-shadow: none; padding: 10px; } }
